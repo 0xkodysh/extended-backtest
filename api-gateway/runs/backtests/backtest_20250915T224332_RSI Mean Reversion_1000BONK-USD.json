@@ -1,0 +1,187 @@
+{
+  "request": {
+    "market": "1000BONK-USD",
+    "strategy": "rsi_mean_reversion",
+    "parameters": {
+      "period": 14,
+      "oversold": 30,
+      "overbought": 70
+    },
+    "timeframe": "PT1H",
+    "initial_capital": 50000,
+    "commission_pct": 0.025,
+    "slippage_pct": 0.01,
+    "stop_loss_pct": 2,
+    "take_profit_pct": 4,
+    "position_size_pct": 2,
+    "strategy_type": "rsi",
+    "period_start": "2024-12-05T00:00:00Z",
+    "period_end": "2025-09-15T23:59:59Z"
+  },
+  "execution_time_ms": 119,
+  "market": "1000BONK-USD",
+  "strategy": "RSI Mean Reversion",
+  "timeframe": "PT1H",
+  "initial_capital": 50000.0,
+  "period_start": "2024-12-05T15:00:00+00:00",
+  "period_end": "2025-09-15T19:00:00+00:00",
+  "metrics": {
+    "total_return_pct": -2.1075312648510733,
+    "total_return_value": -1053.7656324255368,
+    "final_equity": 48946.23436757446,
+    "sharpe_ratio": -1.6531725337170327,
+    "max_drawdown_pct": 2.800856152791107,
+    "max_drawdown_value": 1400.4280763955533,
+    "volatility_pct": 0.0,
+    "calmar_ratio": -0.7524596587193091,
+    "total_trades": 700,
+    "winning_trades": 222,
+    "losing_trades": 478,
+    "win_rate_pct": 31.71428571428571,
+    "profit_factor": 0.8916672304761252,
+    "gross_profit": 8673.352367574475,
+    "gross_loss": 9727.11800000001,
+    "net_profit": -1053.7656324255368,
+    "total_commission": 244.67949807132416,
+    "total_funding": 0.0,
+    "avg_win_pnl": 39.06915480889403,
+    "avg_loss_pnl": -20.349619246861945,
+    "largest_win": 39.66400000000031,
+    "largest_loss": -20.357000000000298,
+    "avg_hold_time_hours": 5.461428571428572,
+    "expectancy": -1.505379474893624,
+    "recovery_factor": -376.22982935965456,
+    "payoff_ratio": 1.9198961088630082
+  },
+  "trades": "<removed_for_storage: 700 items>",
+  "equity_curve": "<removed_for_storage: 6821 items>",
+  "monthly_returns": {
+    "2025-07": -272.7414085294303,
+    "2025-09": -317.7232900021235,
+    "2025-01": -58.14700061730448,
+    "2025-08": -132.48792333099647,
+    "2025-06": -283.63938508676495,
+    "2025-03": 92.78400000000016,
+    "2025-04": -124.95500000000006,
+    "2025-05": -56.643407197301805,
+    "2025-02": -136.48921766161584,
+    "2024-12": 236.27700000000004
+  },
+  "drawdown_periods": [
+    {
+      "start_date": "2024-12-05T15:00:00+00:00",
+      "end_date": "2024-12-07T23:00:00+00:00",
+      "max_drawdown_pct": 0.04071400000000722,
+      "max_drawdown_value": 20.35700000000361,
+      "duration_days": 2
+    },
+    {
+      "start_date": "2024-12-09T15:00:00+00:00",
+      "end_date": "2024-12-17T21:00:00+00:00",
+      "max_drawdown_pct": 0.3291510523681749,
+      "max_drawdown_value": 164.90000000000146,
+      "duration_days": 8
+    },
+    {
+      "start_date": "2024-12-17T21:00:00+00:00",
+      "end_date": "2024-12-29T11:00:00+00:00",
+      "max_drawdown_pct": 0.2882533656539332,
+      "max_drawdown_value": 144.50100000000384,
+      "duration_days": 11
+    },
+    {
+      "start_date": "2024-12-29T11:00:00+00:00",
+      "end_date": "2024-12-30T13:00:00+00:00",
+      "max_drawdown_pct": 0.08114684347633157,
+      "max_drawdown_value": 40.68599999999424,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2024-12-30T13:00:00+00:00",
+      "end_date": "2024-12-30T17:00:00+00:00",
+      "max_drawdown_pct": 0.04054219844380926,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2024-12-31T08:00:00+00:00",
+      "end_date": "2025-01-02T02:00:00+00:00",
+      "max_drawdown_pct": 0.04049464095438592,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-01-02T02:00:00+00:00",
+      "end_date": "2025-01-24T16:00:00+00:00",
+      "max_drawdown_pct": 0.5731424397335461,
+      "max_drawdown_value": 288.03600000000006,
+      "duration_days": 22
+    },
+    {
+      "start_date": "2025-01-24T16:00:00+00:00",
+      "end_date": "2025-01-25T04:00:00+00:00",
+      "max_drawdown_pct": 0.0404725461730825,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-01-25T04:00:00+00:00",
+      "end_date": "2025-03-17T02:00:00+00:00",
+      "max_drawdown_pct": 0.6172961654408363,
+      "max_drawdown_value": 310.3949999999968,
+      "duration_days": 50
+    },
+    {
+      "start_date": "2025-03-17T02:00:00+00:00",
+      "end_date": "2025-03-18T01:00:00+00:00",
+      "max_drawdown_pct": 0.04048050538322263,
+      "max_drawdown_value": 20.356999999996333,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-03-18T01:00:00+00:00",
+      "end_date": "2025-03-21T23:00:00+00:00",
+      "max_drawdown_pct": 0.16394703459647492,
+      "max_drawdown_value": 82.4780000000028,
+      "duration_days": 3
+    },
+    {
+      "start_date": "2025-03-21T23:00:00+00:00",
+      "end_date": "2025-03-22T14:00:00+00:00",
+      "max_drawdown_pct": 0.04045200065873709,
+      "max_drawdown_value": 20.35700000000361,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-03-22T14:00:00+00:00",
+      "end_date": "2025-09-15T19:00:00+00:00",
+      "max_drawdown_pct": 2.8008561527911127,
+      "max_drawdown_value": 1410.0391241444959,
+      "duration_days": 177
+    }
+  ],
+  "trade_distribution": {
+    "by_side": {
+      "long": 358,
+      "short": 342
+    },
+    "by_outcome": {
+      "losing": 478,
+      "winning": 222
+    },
+    "by_exit_reason": {
+      "strategy": 700
+    }
+  },
+  "statistics": {
+    "consecutive_wins_max": 5,
+    "consecutive_losses_max": 11,
+    "largest_winning_streak_pnl": 198.23600000000005,
+    "largest_losing_streak_pnl": -223.92700000000008,
+    "avg_trade_duration_hours": 5.461428571428572,
+    "median_trade_pnl": -20.343,
+    "pnl_standard_deviation": 27.723686945794167,
+    "best_month": "2024-12",
+    "worst_month": "2025-09"
+  }
+}

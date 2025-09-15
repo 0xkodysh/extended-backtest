@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/igorkonst/Documents/ex10-strategy-simulator/**)",
+      "Bash(docker logs:*)",
+      "Read(//Users/igorkonst/Documents/ex10-strategy-simulator/**)",
+      "Bash(docker-compose up:*)",
+      "Bash(npm install:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm run build:*)",
+      "Read(/Users/igorkonst/Documents/ex10-strategy-simulator/**)",
+      "Bash(find:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,30 @@
+# Development Dockerfile with hot reload
+FROM rust:1.82
+
+WORKDIR /app
+
+# Install components and tools
+RUN rustup component add clippy && \
+    cargo install cargo-watch
+
+# Copy dependency manifests first for better caching
+COPY Cargo.toml ./
+
+# Pre-build dependencies (empty project)
+RUN mkdir src && echo "fn main() {}" > src/main.rs && cargo build && rm -rf src
+
+# Copy source code
+COPY src ./src
+
+# Expose port
+EXPOSE 4002
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:4002/api/v1/health || exit 1
+
+# Install curl for health checks
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Run with hot reload
+CMD ["cargo", "watch", "-x", "run"]

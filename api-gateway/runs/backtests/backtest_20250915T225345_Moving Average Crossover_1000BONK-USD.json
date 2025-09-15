@@ -1,0 +1,417 @@
+{
+  "request": {
+    "market": "1000BONK-USD",
+    "strategy": "ma_cross",
+    "parameters": {
+      "ma_fast_period": 10,
+      "ma_slow_period": 77
+    },
+    "timeframe": "PT1H",
+    "initial_capital": 50000,
+    "commission_pct": 0.025,
+    "slippage_pct": 0.01,
+    "stop_loss_pct": 2,
+    "take_profit_pct": 4,
+    "position_size_pct": 2,
+    "strategy_type": "ma_cross",
+    "period_start": "2024-12-05T00:00:00Z",
+    "period_end": "2025-09-15T23:59:59Z"
+  },
+  "execution_time_ms": 133,
+  "market": "1000BONK-USD",
+  "strategy": "Moving Average Crossover",
+  "timeframe": "PT1H",
+  "initial_capital": 50000.0,
+  "period_start": "2024-12-05T15:00:00+00:00",
+  "period_end": "2025-09-15T19:00:00+00:00",
+  "metrics": {
+    "total_return_pct": 3.650846528078997,
+    "total_return_value": 1825.4232640394985,
+    "final_equity": 51825.4232640395,
+    "sharpe_ratio": 1.9474538804234562,
+    "max_drawdown_pct": 1.7127326284757882,
+    "max_drawdown_value": 856.3663142378941,
+    "volatility_pct": 0.0,
+    "calmar_ratio": 2.1315916257915832,
+    "total_trades": 1449,
+    "winning_trades": 541,
+    "losing_trades": 908,
+    "win_rate_pct": 37.336093857832985,
+    "profit_factor": 1.1020410948885744,
+    "gross_profit": 19714.522416030213,
+    "gross_loss": 17889.099151990806,
+    "net_profit": 1825.4232640394985,
+    "total_commission": 507.27743558423623,
+    "total_funding": 0.0,
+    "avg_win_pnl": 36.44089171170095,
+    "avg_loss_pnl": -19.701651048448024,
+    "largest_win": 39.6640000000003,
+    "largest_loss": -20.3570000000003,
+    "avg_hold_time_hours": 4.699792960662526,
+    "expectancy": 1.2597814106552785,
+    "recovery_factor": 1065.7958128957916,
+    "payoff_ratio": 1.8496364402196404
+  },
+  "trades": "<removed_for_storage: 1449 items>",
+  "equity_curve": "<removed_for_storage: 6821 items>",
+  "monthly_returns": {
+    "2025-01": 171.36474403097984,
+    "2025-09": 276.03293391761656,
+    "2025-07": 226.4427792660985,
+    "2025-03": 160.6225877203194,
+    "2025-02": -201.31061974199372,
+    "2024-12": -346.3807202003836,
+    "2025-04": 785.466265330812,
+    "2025-05": 513.9503226697127,
+    "2025-08": -0.8116833927144214,
+    "2025-06": 240.04665443904833
+  },
+  "drawdown_periods": [
+    {
+      "start_date": "2024-12-06T04:00:00+00:00",
+      "end_date": "2024-12-07T19:00:00+00:00",
+      "max_drawdown_pct": 0.08443056958240118,
+      "max_drawdown_value": 42.22438828787563,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2024-12-07T19:00:00+00:00",
+      "end_date": "2024-12-09T22:00:00+00:00",
+      "max_drawdown_pct": 0.20536155179711174,
+      "max_drawdown_value": 102.77900000000227,
+      "duration_days": 2
+    },
+    {
+      "start_date": "2024-12-09T22:00:00+00:00",
+      "end_date": "2024-12-10T02:00:00+00:00",
+      "max_drawdown_pct": 0.04066191790602077,
+      "max_drawdown_value": 20.356999999996333,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2024-12-10T03:00:00+00:00",
+      "end_date": "2024-12-10T12:00:00+00:00",
+      "max_drawdown_pct": 0.0406140781259051,
+      "max_drawdown_value": 20.356999999996333,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2024-12-10T12:00:00+00:00",
+      "end_date": "2024-12-10T17:00:00+00:00",
+      "max_drawdown_pct": 0.08119687983728137,
+      "max_drawdown_value": 40.71399999999994,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2024-12-10T17:00:00+00:00",
+      "end_date": "2025-02-03T02:00:00+00:00",
+      "max_drawdown_pct": 1.2557011185891418,
+      "max_drawdown_value": 630.1225601031474,
+      "duration_days": 54
+    },
+    {
+      "start_date": "2025-02-03T02:00:00+00:00",
+      "end_date": "2025-04-22T13:00:00+00:00",
+      "max_drawdown_pct": 1.7127326284757927,
+      "max_drawdown_value": 859.830513829751,
+      "duration_days": 78
+    },
+    {
+      "start_date": "2025-04-22T15:00:00+00:00",
+      "end_date": "2025-04-22T20:00:00+00:00",
+      "max_drawdown_pct": 0.0404882078425771,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-23T02:00:00+00:00",
+      "end_date": "2025-04-23T11:00:00+00:00",
+      "max_drawdown_pct": 0.04040893695764371,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-23T11:00:00+00:00",
+      "end_date": "2025-04-24T18:00:00+00:00",
+      "max_drawdown_pct": 0.24236074126335003,
+      "max_drawdown_value": 122.05800000000454,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-04-25T00:00:00+00:00",
+      "end_date": "2025-04-25T06:00:00+00:00",
+      "max_drawdown_pct": 0.040348768248556786,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-25T06:00:00+00:00",
+      "end_date": "2025-04-25T18:00:00+00:00",
+      "max_drawdown_pct": 0.040333334224541086,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-25T18:00:00+00:00",
+      "end_date": "2025-04-25T20:00:00+00:00",
+      "max_drawdown_pct": 0.04031791200351338,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-25T23:00:00+00:00",
+      "end_date": "2025-04-26T01:00:00+00:00",
+      "max_drawdown_pct": 0.04020778233316242,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-26T01:00:00+00:00",
+      "end_date": "2025-04-27T17:00:00+00:00",
+      "max_drawdown_pct": 0.1607698238351149,
+      "max_drawdown_value": 81.37199999999575,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-04-27T17:00:00+00:00",
+      "end_date": "2025-04-28T05:00:00+00:00",
+      "max_drawdown_pct": 0.08032867198055411,
+      "max_drawdown_value": 40.68600000000151,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-04-28T07:00:00+00:00",
+      "end_date": "2025-05-09T08:00:00+00:00",
+      "max_drawdown_pct": 0.387257402964655,
+      "max_drawdown_value": 196.446517890603,
+      "duration_days": 11
+    },
+    {
+      "start_date": "2025-05-09T10:00:00+00:00",
+      "end_date": "2025-05-10T06:00:00+00:00",
+      "max_drawdown_pct": 0.08014110720423305,
+      "max_drawdown_value": 40.68599999999424,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-05-10T06:00:00+00:00",
+      "end_date": "2025-05-10T22:00:00+00:00",
+      "max_drawdown_pct": 0.08011231957451893,
+      "max_drawdown_value": 40.68600000000151,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-05-10T22:00:00+00:00",
+      "end_date": "2025-05-12T04:00:00+00:00",
+      "max_drawdown_pct": 0.16216891844172354,
+      "max_drawdown_value": 82.42199999999866,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-05-12T04:00:00+00:00",
+      "end_date": "2025-05-12T07:00:00+00:00",
+      "max_drawdown_pct": 0.040013040321010954,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-05-12T08:00:00+00:00",
+      "end_date": "2025-05-17T01:00:00+00:00",
+      "max_drawdown_pct": 0.37118694464347635,
+      "max_drawdown_value": 188.9336145620182,
+      "duration_days": 4
+    },
+    {
+      "start_date": "2025-05-17T01:00:00+00:00",
+      "end_date": "2025-05-17T16:00:00+00:00",
+      "max_drawdown_pct": 0.03998849604555954,
+      "max_drawdown_value": 20.35700000000361,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-05-17T16:00:00+00:00",
+      "end_date": "2025-05-22T08:00:00+00:00",
+      "max_drawdown_pct": 0.338005466044099,
+      "max_drawdown_value": 172.13417734686664,
+      "duration_days": 4
+    },
+    {
+      "start_date": "2025-05-22T08:00:00+00:00",
+      "end_date": "2025-05-23T02:00:00+00:00",
+      "max_drawdown_pct": 0.07984540049774848,
+      "max_drawdown_value": 40.68600000000151,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-05-23T02:00:00+00:00",
+      "end_date": "2025-05-25T08:00:00+00:00",
+      "max_drawdown_pct": 0.1657470976331323,
+      "max_drawdown_value": 84.52200000000448,
+      "duration_days": 2
+    },
+    {
+      "start_date": "2025-05-25T08:00:00+00:00",
+      "end_date": "2025-05-26T17:00:00+00:00",
+      "max_drawdown_pct": 0.0798350119434967,
+      "max_drawdown_value": 40.71399999999994,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-05-26T17:00:00+00:00",
+      "end_date": "2025-05-30T09:00:00+00:00",
+      "max_drawdown_pct": 0.3293803574424911,
+      "max_drawdown_value": 168.10351143412117,
+      "duration_days": 3
+    },
+    {
+      "start_date": "2025-05-30T16:00:00+00:00",
+      "end_date": "2025-05-30T22:00:00+00:00",
+      "max_drawdown_pct": 0.0398486369737207,
+      "max_drawdown_value": 20.35700000000361,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-05-31T00:00:00+00:00",
+      "end_date": "2025-06-04T14:00:00+00:00",
+      "max_drawdown_pct": 0.16126375795743042,
+      "max_drawdown_value": 82.47799999999552,
+      "duration_days": 4
+    },
+    {
+      "start_date": "2025-06-05T19:00:00+00:00",
+      "end_date": "2025-06-09T21:00:00+00:00",
+      "max_drawdown_pct": 0.20942366152540282,
+      "max_drawdown_value": 107.38638258354331,
+      "duration_days": 4
+    },
+    {
+      "start_date": "2025-06-10T23:00:00+00:00",
+      "end_date": "2025-06-11T14:00:00+00:00",
+      "max_drawdown_pct": 0.03963394955712882,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-06-11T14:00:00+00:00",
+      "end_date": "2025-06-13T00:00:00+00:00",
+      "max_drawdown_pct": 0.14822382938554057,
+      "max_drawdown_value": 76.10775105565699,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-06-13T00:00:00+00:00",
+      "end_date": "2025-06-22T13:00:00+00:00",
+      "max_drawdown_pct": 0.2203075413875783,
+      "max_drawdown_value": 113.16984468296869,
+      "duration_days": 9
+    },
+    {
+      "start_date": "2025-06-22T20:00:00+00:00",
+      "end_date": "2025-07-03T06:00:00+00:00",
+      "max_drawdown_pct": 0.3279999587514102,
+      "max_drawdown_value": 168.70401013646187,
+      "duration_days": 10
+    },
+    {
+      "start_date": "2025-07-03T06:00:00+00:00",
+      "end_date": "2025-07-06T02:00:00+00:00",
+      "max_drawdown_pct": 0.15811554103678796,
+      "max_drawdown_value": 81.37199999999575,
+      "duration_days": 2
+    },
+    {
+      "start_date": "2025-07-06T07:00:00+00:00",
+      "end_date": "2025-07-06T12:00:00+00:00",
+      "max_drawdown_pct": 0.039412292534507995,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-07-06T12:00:00+00:00",
+      "end_date": "2025-07-07T08:00:00+00:00",
+      "max_drawdown_pct": 0.07879513299686383,
+      "max_drawdown_value": 40.68600000000151,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-07-07T08:00:00+00:00",
+      "end_date": "2025-07-08T05:00:00+00:00",
+      "max_drawdown_pct": 0.07876730405858723,
+      "max_drawdown_value": 40.68600000000151,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-07-08T05:00:00+00:00",
+      "end_date": "2025-07-09T14:00:00+00:00",
+      "max_drawdown_pct": 0.11806276114518756,
+      "max_drawdown_value": 61.02900000000227,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-07-09T14:00:00+00:00",
+      "end_date": "2025-07-10T22:00:00+00:00",
+      "max_drawdown_pct": 0.19686864644138763,
+      "max_drawdown_value": 101.78499999999622,
+      "duration_days": 1
+    },
+    {
+      "start_date": "2025-07-10T22:00:00+00:00",
+      "end_date": "2025-07-11T02:00:00+00:00",
+      "max_drawdown_pct": 0.03932245348587677,
+      "max_drawdown_value": 20.343000000000757,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-07-11T02:00:00+00:00",
+      "end_date": "2025-07-15T06:00:00+00:00",
+      "max_drawdown_pct": 0.35564090145157523,
+      "max_drawdown_value": 184.0551715256879,
+      "duration_days": 4
+    },
+    {
+      "start_date": "2025-07-15T06:00:00+00:00",
+      "end_date": "2025-07-15T23:00:00+00:00",
+      "max_drawdown_pct": 0.11785445623775537,
+      "max_drawdown_value": 61.02900000000227,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-07-16T16:00:00+00:00",
+      "end_date": "2025-07-17T06:00:00+00:00",
+      "max_drawdown_pct": 0.08026349064119773,
+      "max_drawdown_value": 41.73599999999715,
+      "duration_days": 0
+    },
+    {
+      "start_date": "2025-07-17T06:00:00+00:00",
+      "end_date": "2025-09-15T19:00:00+00:00",
+      "max_drawdown_pct": 1.4204711782570312,
+      "max_drawdown_value": 739.1602353294802,
+      "duration_days": 60
+    }
+  ],
+  "trade_distribution": {
+    "by_side": {
+      "short": 725,
+      "long": 724
+    },
+    "by_outcome": {
+      "winning": 541,
+      "losing": 908
+    },
+    "by_exit_reason": {
+      "strategy": 1449
+    }
+  },
+  "statistics": {
+    "consecutive_wins_max": 6,
+    "consecutive_losses_max": 16,
+    "largest_winning_streak_pnl": 237.81599999999997,
+    "largest_losing_streak_pnl": -308.91169052611247,
+    "avg_trade_duration_hours": 4.699792960662526,
+    "median_trade_pnl": -20.342999999999996,
+    "pnl_standard_deviation": 27.876085206987398,
+    "best_month": "2025-04",
+    "worst_month": "2024-12"
+  }
+}

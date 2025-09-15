@@ -1,0 +1,86 @@
+Отлично, идём по варианту Б. Переход на `yata` — правильное решение для стандартизации и производительности.
+
+Вот вся необходимая информация для корректной интеграции, структурированная по вашим вопросам.
+
+---
+
+### ## Общие настройки
+
+1.  **Версия `yata`**: Оставляем **`0.5.1`**. Стабильность важнее новейших функций. Не обновляем до последней, чтобы избежать неожиданных изменений в API и гарантировать воспроизводимость сборки.
+2.  **Трейт для потокового расчёта**: Да, вы правы. Основной трейт — **`yata::core::Method`**.
+    * **Точное имя**: `Method`
+    * **Сигнатура**: `fn next(&mut self, value: Self::Input) -> Self::Output`
+    * `Self::Input` — это, как правило, `f64` (цена) или `&OHLCV`.
+    * `Self::Output` — это `f64` (для SMA/RSI) или структура (для MACD/Ichimoku).
+
+---
+
+### ## Импорты и конструкторы
+
+#### RSI
+* **Путь**: `yata::indicators::RelativeStrengthIndex`
+* **Конструктор**: `pub fn new(period: Period, initial_value: &OHLC) -> Result<Self, YataError>`
+    * **Примечание**: Используйте `try_new`, так как он возвращает `Result`. `initial_value` нужен для инициализации.
+
+#### SMA
+* **Путь**: `yata::methods::SMA`
+* **Конструктор**: `pub fn new(period: Period, initial_value: ValueType) -> Result<Self, YataError>`
+
+#### EMA
+* **Путь**: `yata::methods::EMA`
+* **Конструктор**: `pub fn new(period: Period, initial_value: ValueType) -> Result<Self, YataError>`
+
+#### Bollinger Bands
+* **Путь**: `yata::indicators::BollingerBands`
+* **Конструктор**: `pub fn new(period: Period, std_dev: ValueType, initial_value: &OHLC) -> Result<Self, YataError>`
+
+#### MACD
+* **Путь**: `yata::indicators::MACD` (да, есть готовый индикатор).
+* **Конструктор**: `pub fn new(fast_period: Period, slow_period: Period, signal_period: Period, initial_value: &OHLC) -> Result<Self, YataError>`
+
+#### Stochastic
+* **Путь**: `yata::indicators::StochasticOscillator`
+* **Конструктор**: `pub fn new(k_period: Period, k_smoothing_period: Period, d_smoothing_period: Period, initial_value: &OHLC) -> Result<Self, YataError>`
+    * **Параметры**:
+        * `k_period`: Основной период для %K.
+        * `k_smoothing_period`: Сглаживание для %K (для "slow" стохастика, поставьте `1` для "fast").
+        * `d_smoothing_period`: Сглаживание для %D.
+
+#### ADX
+* **Путь**: `yata::indicators::AverageDirectionalIndex` (да, есть готовый).
+* **Конструктор**: `pub fn new(period: Period, smoothing_period: Period, initial_value: &OHLC) -> Result<Self, YataError>`
+    * **Примечание**: `smoothing_period` — это период сглаживания для DI+ и DI-, обычно он совпадает с `period`.
+
+#### Ichimoku
+* **Путь**: `yata::indicators::IchimokuCloud`
+* **Конструктор**: `pub fn new(tenkan_period: Period, kijun_period: Period, senkou_b_period: Period) -> Result<Self, YataError>`
+* **Смещения (Важно!)**: Библиотека **отдаёт несмещённые значения**. Метод `next` возвращает структуру `IchimokuCloudOutput { tenkan, kijun, senkou_a, senkou_b, chikou }`, где все значения рассчитаны для **текущей** свечи. Вы должны **самостоятельно реализовать логику смещения** в вашем бэктестере, чтобы избежать look-ahead bias.
+    * `senkou_a` и `senkou_b` нужно "сдвинуть" в будущее на `kijun_period`.
+    * `chikou` нужно "сдвинуть" в прошлое на `kijun_period`.
+
+#### ATR
+* **Путь**: `yata::indicators::AverageTrueRange` (да, есть готовый).
+* **Конструктор**: `pub fn new(period: Period, smoothing: SmoothingMethod, initial_value: &OHLC) -> Result<Self, YataError>`
+    * **Примечание**: `SmoothingMethod` — это enum, используйте `SmoothingMethod::Wilder`.
+
+---
+
+### ## Подтверждение формул/деталей реализации
+
+1.  **RSI**: Да, по умолчанию используется **RMA (Wilder's smoothing)**. Это стандарт.
+2.  **EMA**: Да, для канонического поведения `yata` инициализирует EMA с помощью **SMA** за тот же период.
+3.  **Bollinger**: `yata` использует **population standard deviation (N)**.
+4.  **Stochastic**: Базовая реализация — **"fast"**. Чтобы получить **"slow"**, нужно сгладить выходной `%K` от "fast" стохастика. Вашим стратегиям, судя по всему, нужен "slow", поэтому в конструкторе `StochasticOscillator` параметр `k_smoothing_period` должен быть > 1 (например, `3`).
+5.  **Ichimoku**: Для бэктеста **используем строго несмещённые значения** и сравниваем их с ценами со сдвигом, чтобы избежать заглядывания в будущее.
+    * `цена[текущая]` сравнивается с `выход_ишимоку.tenkan`
+    * `цена[текущая]` сравнивается с `выход_ишимоку_прошлый.senkou_a`, где `прошлый` взят `kijun_period` свечей назад.
+6.  **ATR**: Да, используем **Wilder's smoothing (RMA)**.
+
+---
+
+### ## Совместимость с вашим API
+
+1.  **Реализация через `yata::methods`**: **Да, абсолютно**. Это предпочтительный "Yata-way". Если готового индикатора нет или нужна кастомная логика, сборка из `methods` (RMA, Highest, Lowest, и т.д.) — это правильный и эффективный подход.
+2.  **Дополнительные поля в `IndicatorValues`**: Нет, **ничего не нужно**. `Yata` вернет основные значения (например, верхнюю, среднюю и нижнюю линию для Bollinger Bands). Все производные расчеты (как `percent`) должны оставаться на стороне вашей логики, которая эти значения получает. Это сохраняет разделение ответственности.
+
+Информации достаточно для начала работы. Можете приступать к рефакторингу менеджера индикаторов.

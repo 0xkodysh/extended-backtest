@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Добавляем базовые цвета для градиентов */
+@theme {
+  /* Базовые цвета */
+  --color-blue-500: #3b82f6;
+  --color-purple-600: #9333ea;
+  --color-red-500: #ef4444;
+  --color-green-500: #22c55e;
+  --radius: 0.5rem;
+  --color-*: initial;
+
+  /* Dark theme (only) */
+  --color-background: #020617;
+  --color-foreground: #f8fafc;
+  --color-card: #020617;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #020617;
+  --color-popover-foreground: #f8fafc;
+  --color-primary: #f8fafc;
+  --color-primary-foreground: #0f172a;
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #f8fafc;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #1e293b;
+  --color-accent-foreground: #f8fafc;
+  --color-destructive: #7f1d1d;
+  --color-destructive-foreground: #f8fafc;
+  --color-border: #1e293b;
+  --color-input: #1e293b;
+  --color-ring: #475569;
+
+  --color-chart-1: #2563eb;
+  --color-chart-2: #059669;
+  --color-chart-3: #d97706;
+  --color-chart-4: #dc2626;
+  --color-chart-5: #7c3aed;
+
+  /* Green color variants */
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+
+  /* Red color variants */
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+
+  /* Blue color variants */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+
+  /* Yellow color variants */
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef3c7;
+  --color-yellow-200: #fde68a;
+  --color-yellow-800: #92400e;
+  --color-yellow-900: #78350f;
+  --color-yellow-950: #451a03;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+/* Removed light theme and media queries; dark is default */
+
+button {
+  cursor: pointer;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-sans {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+/* Sonner Toast Styles - ensuring visibility */
+@layer components {
+  [data-sonner-toaster] {
+    @apply font-sans;
+  }
+
+  [data-sonner-toast] {
+    @apply bg-popover text-popover-foreground border border-border shadow-lg;
+    backdrop-filter: blur(8px);
+  }
+
+  [data-sonner-toast][data-type="success"] {
+    @apply bg-green-950 text-green-100 border-green-800;
+  }
+
+  [data-sonner-toast][data-type="error"] {
+    @apply bg-red-950 text-red-100 border-red-800;
+  }
+
+  [data-sonner-toast][data-type="info"] {
+    @apply bg-blue-950 text-blue-100 border-blue-800;
+  }
+
+  [data-sonner-toast][data-type="warning"] {
+    @apply bg-yellow-950 text-yellow-100 border-yellow-800;
+  }
+}

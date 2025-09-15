@@ -1,0 +1,138 @@
+# Development environment
+services:
+  # Client (React/Vite Frontend) - Development
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "4000:5173"
+    volumes:
+      - ./client/src:/app/src
+      - ./client/index.html:/app/index.html
+      - ./client/public:/app/public
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:4001
+    env_file:
+      - .env
+    restart: unless-stopped
+    depends_on:
+      - api-gateway
+
+  # API Gateway (Main FastAPI Service) - Development
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "4001:4001"
+    volumes:
+      - ./api-gateway:/app
+    environment:
+      - PYTHONPATH=/app/src
+      - RELOAD=true
+      - DEBUG=true
+      - API_GATEWAY_HOST=0.0.0.0
+      - API_GATEWAY_PORT=4001
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      compute:
+        condition: service_healthy
+      parser:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Compute Service (Rust) - Development with hot reload
+  compute:
+    build:
+      context: ./compute
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4002:4002"
+    volumes:
+      - ./compute:/app
+      - compute_cache:/app/target
+    environment:
+      - RUST_LOG=debug
+      - COMPUTE_PORT=4002
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 16G
+          cpus: "8.0"
+        reservations:
+          memory: 1G
+          cpus: "1.0"
+    healthcheck:
+      test:
+        ["CMD-SHELL", "curl -f http://localhost:4002/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    ulimits:
+      memlock: -1
+      stack: -1
+      nofile: 1048576
+
+  # Parser Service (Python) - Development
+  parser:
+    build:
+      context: ./parser
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "4003:4003"
+    volumes:
+      - ./parser:/app
+    environment:
+      - PYTHONPATH=/app/src
+      - RELOAD=true
+      - DEBUG=true
+      - PARSER_PORT=4003
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Database (TimescaleDB)
+  db:
+    image: timescale/timescaledb:latest-pg16
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=ex10_simulator
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    restart: unless-stopped
+    command: postgres -c timescaledb.telemetry_level=off
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ex10_simulator"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_data_dev:
+  compute_cache:
+
+networks:
+  default:
+    driver: bridge
